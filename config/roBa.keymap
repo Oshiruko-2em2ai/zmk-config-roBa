@@ -122,6 +122,16 @@
     };
 
     behaviors {
+        repeat_hold: repeat_hold {
+            compatible = "zmk,behavior-hold-tap";
+            label = "REPEAT_HOLD";
+            bindings = <&kp>, <&kp>;
+
+            #binding-cells = <2>;
+            tapping-term-ms = <200>;
+            flavor = "balanced";
+        };
+
         lt_to_layer_0: lt_to_layer_0 {
             compatible = "zmk,behavior-hold-tap";
             label = "LAYER_TAP_TO_0";
@@ -129,6 +139,46 @@
 
             #binding-cells = <2>;
             tapping-term-ms = <200>;
+        };
+
+        td_repeat_minus: td_repeat_minus {
+            compatible = "zmk,behavior-tap-dance";
+            label = "TD_REPEAT_MINUS";
+            bindings = <&lt_to_layer_0 4 MINUS>, <&repeat_hold MINUS MINUS>;
+            #binding-cells = <0>;
+            tapping-term-ms = <250>;
+        };
+
+        td_repeat_space: td_repeat_space {
+            compatible = "zmk,behavior-tap-dance";
+            label = "TD_REPEAT_SPACE";
+            bindings = <&lt 1 SPACE>, <&repeat_hold SPACE SPACE>;
+            #binding-cells = <0>;
+            tapping-term-ms = <250>;
+        };
+
+        td_repeat_hanzen: td_repeat_hanzen {
+            compatible = "zmk,behavior-tap-dance";
+            label = "TD_REPEAT_HANZEN";
+            bindings = <&lt_to_layer_0 3 JP_HANZEN>, <&repeat_hold JP_HANZEN JP_HANZEN>;
+            #binding-cells = <0>;
+            tapping-term-ms = <250>;
+        };
+
+        td_repeat_enter: td_repeat_enter {
+            compatible = "zmk,behavior-tap-dance";
+            label = "TD_REPEAT_ENTER";
+            bindings = <&lt 2 ENTER>, <&repeat_hold ENTER ENTER>;
+            #binding-cells = <0>;
+            tapping-term-ms = <250>;
+        };
+
+        td_repeat_m: td_repeat_m {
+            compatible = "zmk,behavior-tap-dance";
+            label = "TD_REPEAT_M";
+            bindings = <&lt 5 M>, <&repeat_hold M M>;
+            #binding-cells = <0>;
+            tapping-term-ms = <250>;
         };
 
         hold_mkp_tap_kp: hold_mkp_tap_kp {
@@ -148,8 +198,8 @@
             bindings = <
 &kp Q             &kp W         &kp E             &kp R                   &kp T                                                       &kp Y        &kp U    &kp I      &kp O       &kp P
 &kp A             &kp S         &kp D             &kp F                   &kp G        &kp LS(LG(S))                   &kp LC(C)      &kp H        &kp J    &kp K      &kp L       &kp SLASH
-&mt LEFT_SHIFT Z  &kp X         &kp C             &kp V                   &kp B        &kp COLON                       &kp LC(V)      &kp N        &lt 5 M  &kp COMMA  &kp PERIOD  &mt RIGHT_SHIFT PAGE_UP
-&mt LCTRL ESC     &kp LEFT_WIN  &mt LEFT_ALT DEL  &lt_to_layer_0 4 MINUS  &lt 1 SPACE  &lt_to_layer_0 3 JP_HANZEN      &kp BACKSPACE  &lt 2 ENTER                                  &kp PAGE_DOWN
+&mt LEFT_SHIFT Z  &kp X         &kp C             &kp V                   &kp B        &kp COLON                       &kp LC(V)      &kp N        &td_repeat_m  &kp COMMA  &kp PERIOD  &mt RIGHT_SHIFT PAGE_UP
+&mt LCTRL ESC     &kp LEFT_WIN  &mt LEFT_ALT DEL  &td_repeat_minus             &td_repeat_space  &td_repeat_hanzen      &kp BACKSPACE  &td_repeat_enter                            &kp PAGE_DOWN
             >;
 
             sensor-bindings = <&inc_dec_kp PG_UP PAGE_DOWN>;
